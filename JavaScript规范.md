@@ -83,10 +83,27 @@ function inbox(messages) {
   items = [];
 
   for (i = 0; i < length; i++) {
-    // use direct assignment in this case because we're micro-optimizing.
     items[i] = '<li>' + messages[i].message + '</li>';
   }
 
   return '<ul>' + items.join('') + '</ul>';
 }
+```
+**函数**
+* 不要再非函数块［if while］中声明函数，如果需要，可以把函数赋给变量，如：`var test = function(){}`;
+* 函数的参数最好不要超过三个，参数不要使用arguments命名。
+**属性**
+* 使用 . 访问属性，使用[]访问变量属性，如：
+```
+var luke = {
+  jedi: true,
+  age: 28
+};
+
+function getProp(prop) {
+  return luke[prop];
+}
+
+var isJedi = getProp('jedi');
+var age = luke.age;
 ```
